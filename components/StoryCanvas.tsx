@@ -1272,7 +1272,7 @@ function Planet({ name, role, radius, orbitRadius, orbitSpeed, color, texturePat
 // -------------------------------------------------------------
 
 function CameraDirector({ activeSection, currentWorld }: { activeSection: string; currentWorld: string }) {
-  const { camera } = useThree();
+  const camera = useThree((state) => state.camera) as THREE.PerspectiveCamera;
   const currentSectionRef = useRef(activeSection);
   const prevSectionRef = useRef("");
 
